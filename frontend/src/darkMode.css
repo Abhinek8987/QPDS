@@ -1,0 +1,106 @@
+/* Complete Dark Mode - Everything Changes */
+
+/* Light Mode - Default */
+body[data-theme="light"] {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+/* Dark Mode - Complete Dark Theme */
+body[data-theme="dark"] {
+  background-color: #1a1a1a;
+  color: #e0e0e0;
+}
+
+/* Dark Mode - All Elements */
+body[data-theme="dark"] .container,
+body[data-theme="dark"] div:not([style*="background: linear-gradient"]):not([style*="background: #"]):not(.header):not(.nav):not(.nav-link) {
+  background-color: #2d2d2d !important;
+  color: #e0e0e0 !important;
+}
+
+/* Dark Mode - Cards and Panels */
+body[data-theme="dark"] .card,
+body[data-theme="dark"] .panel,
+body[data-theme="dark"] .modal {
+  background-color: #2d2d2d !important;
+  color: #e0e0e0 !important;
+  border-color: #404040 !important;
+}
+
+/* Dark Mode - Tables */
+body[data-theme="dark"] table {
+  background-color: #2d2d2d !important;
+  color: #e0e0e0 !important;
+}
+
+body[data-theme="dark"] table th {
+  background-color: #3a3a3a !important;
+  color: #ffffff !important;
+  border-color: #404040 !important;
+}
+
+body[data-theme="dark"] table td {
+  background-color: #2d2d2d !important;
+  color: #e0e0e0 !important;
+  border-color: #404040 !important;
+}
+
+body[data-theme="dark"] table tr:hover td {
+  background-color: #3a3a3a !important;
+}
+
+/* Dark Mode - Inputs */
+body[data-theme="dark"] input,
+body[data-theme="dark"] textarea,
+body[data-theme="dark"] select {
+  background-color: #3a3a3a !important;
+  color: #ffffff !important;
+  border-color: #555555 !important;
+}
+
+body[data-theme="dark"] input::placeholder,
+body[data-theme="dark"] textarea::placeholder {
+  color: #888888 !important;
+}
+
+/* Dark Mode - Text Elements */
+body[data-theme="dark"] h1,
+body[data-theme="dark"] h2,
+body[data-theme="dark"] h3,
+body[data-theme="dark"] h4,
+body[data-theme="dark"] h5,
+body[data-theme="dark"] h6,
+body[data-theme="dark"] p,
+body[data-theme="dark"] span,
+body[data-theme="dark"] label {
+  color: #e0e0e0 !important;
+}
+
+/* Dark Mode - Borders */
+body[data-theme="dark"] hr,
+body[data-theme="dark"] .border {
+  border-color: #404040 !important;
+}
+
+/* Dark Mode - Messages */
+body[data-theme="dark"] .success {
+  background-color: #1e4620 !important;
+  color: #90ee90 !important;
+}
+
+body[data-theme="dark"] .error {
+  background-color: #4a1a1a !important;
+  color: #ffb3b3 !important;
+}
+
+/* Keep buttons with their original colors (don't change) */
+body[data-theme="dark"] button {
+  /* Buttons keep their original colors */
+}
+
+/* Smooth transitions */
+body,
+body * {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
