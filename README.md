@@ -181,25 +181,51 @@ cd QPDS
 
 ### Step 2 — Setup PostgreSQL Database
 
-Open **pgAdmin** or **psql** and run the following to create the database:
+This project uses PostgreSQL. The repo includes `POSTGRESQL_MIGRATION.sql` which creates all tables, indexes, sample departments, subjects, and default login users automatically.
 
-```sql
-CREATE DATABASE "Collect_Question_Paper_Project";
-```
+#### Option A — Using pgAdmin (Recommended for beginners)
 
-Then connect to it and run the migration SQL file to create all tables:
+1. Open **pgAdmin 4**
+2. Right-click **Databases** → **Create** → **Database...**
+3. Set the name to exactly: `Collect_Question_Paper_Project`
+4. Owner: `postgres` → Click **Save**
+5. Right-click the new database → **Query Tool**
+6. Click the folder icon → open `POSTGRESQL_MIGRATION.sql` from the cloned repo
+7. Press **F5** to run — all tables and sample data will be created
+
+#### Option B — Using psql (Command Line)
 
 ```bash
+# Step 1: Create the database
+psql -U postgres -c "CREATE DATABASE \"Collect_Question_Paper_Project\";"
+
+# Step 2: Run the migration SQL (creates all tables + inserts sample data)
 psql -U postgres -d Collect_Question_Paper_Project -f POSTGRESQL_MIGRATION.sql
 ```
 
-> The database connection string used by the app is:
-> `postgresql://postgres:1234@localhost:5432/Collect_Question_Paper_Project`
->
-> If your PostgreSQL password is different, update it in `backend/app.py`:
-> ```python
-> app.config['SQLALCHEMY_DATABASE_URI'] = 'postgresql://postgres:YOUR_PASSWORD@localhost:5432/Collect_Question_Paper_Project'
-> ```
+> **What the SQL file does:**
+> - Creates all 5 tables: `user`, `departments`, `subjects`, `subject_mappings`, `question`
+> - Creates all indexes and foreign keys
+> - Inserts sample departments (CSE, ISE, ECE, ME, MBA)
+> - Inserts sample subjects
+> - Inserts 4 default users (Admin, HOD, Faculty, Moderator) — all with password `admin123`
+> - Creates a sample subject mapping so Faculty can immediately submit questions
+
+#### Update the DB password if needed
+
+The app connects using: `postgresql://postgres:1234@localhost:5432/Collect_Question_Paper_Project`
+
+If your PostgreSQL password is **not** `1234`, open `backend/app.py` and update line 14:
+
+```python
+app.config['SQLALCHEMY_DATABASE_URI'] = 'postgresql://postgres:YOUR_PASSWORD@localhost:5432/Collect_Question_Paper_Project'
+```
+
+#### Install the PostgreSQL Python driver
+
+```bash
+pip install psycopg2-binary
+```
 
 ---
 
@@ -214,12 +240,6 @@ Download the spaCy language model (required for question classifier):
 
 ```bash
 python -m spacy download en_core_web_sm
-```
-
-Seed the database with initial users and sample data:
-
-```bash
-python seed_rbac_data.py
 ```
 
 Start the backend server:
@@ -255,13 +275,12 @@ Use these default credentials:
 | Role | Username | Password |
 |------|----------|----------|
 | Admin | `admin` | `admin123` |
-| COE | `rajesh.kumar` | `password123` |
-| HOD | `priya.sharma` | `password123` |
-| Moderator | `amit.patel` | `password123` |
-| Faculty | `sneha.reddy` | `password123` |
-| Faculty | `karthik.nair` | `password123` |
+| HOD | `hod_cse` | `admin123` |
+| Moderator | `mod_cse` | `admin123` |
+| Faculty | `faculty_cse` | `admin123` |
 
-> Faculty accounts (`sneha.reddy`, `karthik.nair`) will prompt a password change on first login.
+> All accounts use password `admin123` after running the SQL migration.
+> The Admin can create additional users from the dashboard with any password you choose.
 
 ---
 
